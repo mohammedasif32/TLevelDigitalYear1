@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity &amp; Network Threats — Topic Dojo</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & HIGH-CONTRAST DARK THEME
+       ========================================================================== */
+    :root {
+      --bg-primary: #121b2e;
+      --bg-surface: #1D2A44;
+      --bg-card: #243454;
+      --bg-card-hover: #2c3f66;
+      --accent-purple: #4B0082;
+      --accent-indigo: #6D28D9;
+      --accent-indigo-light: #8B5CF6;
+      --accent-gold: #E5A823;
+      --accent-gold-dark: #b88212;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --success: #10B981;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --danger: #EF4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --warning: #F59E0B;
+      --border-subtle: rgba(248, 250, 252, 0.14);
+      --border-gold: rgba(229, 168, 35, 0.55);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 3rem;
+    }
+
+    /* Accessible Focus Outlines */
+    :focus-visible {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    /* Utility Classes */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       HEADER & DOJO TELEMETRY BAR
+       ========================================================================== */
+    .dojo-header {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, #261b47 60%, var(--accent-purple) 100%);
+      border-bottom: 2px solid var(--border-gold);
+      padding: 1.25rem 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .dojo-title-group h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dojo-subtitle {
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Student Name & Rank Telemetry */
+    .telemetry-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(18, 27, 46, 0.72);
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .student-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      min-width: 175px;
+    }
+
+    .student-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .belt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--bg-card);
+    }
+
+    .belt-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid #000;
+    }
+
+    .xp-box {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--accent-gold);
+    }
+
+    /* SMART Target & Bloom Badges */
+    .smart-banner {
+      background: rgba(18, 27, 46, 0.65);
+      border-left: 4px solid var(--accent-gold);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.85rem;
+      font-size: 0.93rem;
+    }
+
+    .smart-banner strong {
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      margin-right: 0.4rem;
+    }
+
+    .bloom-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .bloom-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(109, 40, 217, 0.35);
+      border: 1px solid var(--accent-indigo-light);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       CONTROL BAR (TIER SELECTOR, SCAFFOLD DRAWER, EXPORT ACTIONS)
+       ========================================================================== */
+    .control-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin: 1.1rem auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .tier-selector-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tier-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 0.25rem;
+    }
+
+    .btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 38px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-indigo-light);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-tier.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-gold);
+      color: #fff;
+      box-shadow: 0 0 0 1px var(--accent-gold);
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #121b2e;
+      border-color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #f0b63a;
+      border-color: #f0b63a;
+    }
+
+    .btn-purple {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo-light);
+      color: #fff;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #7c3aed;
+    }
+
+    .btn-danger {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #FCA5A5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       COLLAPSIBLE DRAWERS (SCAFFOLDING & SENSEI VIDEO HUB)
+       ========================================================================== */
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .drawer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .drawer-header {
+      width: 100%;
+      text-align: left;
+      background: rgba(75, 0, 130, 0.25);
+      border: none;
+      color: var(--text-primary);
+      padding: 0.85rem 1.1rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-header:hover {
+      background: rgba(109, 40, 217, 0.35);
+    }
+
+    .drawer-body {
+      padding: 1.1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .scaffold-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .scaffold-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      border-left: 3px solid var(--accent-indigo-light);
+    }
+
+    .scaffold-box h4 {
+      color: var(--accent-gold);
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+    }
+
+    .scaffold-box ul {
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .scaffold-box li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Video Hub */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: #0b1120;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-card h4 {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+
+    .video-takeaways {
+      padding-left: 1.15rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .video-fallback-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--accent-gold);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: underline;
+      margin-top: auto;
+    }
+
+    /* ==========================================================================
+       GAME TABS NAVIGATION
+       ========================================================================== */
+    .game-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .game-tab {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .game-tab:hover {
+      border-color: var(--accent-indigo-light);
+      background: var(--bg-card);
+    }
+
+    .game-tab.active {
+      border-color: var(--accent-gold);
+      background: linear-gradient(145deg, var(--bg-card) 0%, rgba(75, 0, 130, 0.45) 100%);
+    }
+
+    .game-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .game-tab-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .game-tab-score {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       GAME ARENA CONTAINER & FEEDBACK BANNERS
+       ========================================================================== */
+    .arena-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .arena-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .arena-header h2 {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .arena-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .tier-hint-banner {
+      background: rgba(109, 40, 217, 0.25);
+      border: 1px solid var(--accent-indigo-light);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.87rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .feedback-box {
+      margin-top: 1.1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      border-left: 4px solid var(--accent-gold);
+      background: var(--bg-card);
+    }
+
+    .feedback-box.success {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+    }
+
+    .feedback-box.error {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+    }
+
+    /* ==========================================================================
+       GAME 1: THREAT MATCH ARENA
+       ========================================================================== */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .match-col h3 {
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .match-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .match-item:hover:not(:disabled) {
+      border-color: var(--accent-indigo-light);
+      background: var(--bg-card-hover);
+    }
+
+    .match-item.selected {
+      border-color: var(--accent-gold);
+      background: rgba(229, 168, 35, 0.18);
+    }
+
+    .match-item.matched {
+      border-color: var(--success);
+      background: var(--success-bg);
+      cursor: default;
+    }
+
+    .clue-tag {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       GAME 2: FIREWALL & INCIDENT RESPONSE SEQUENCER
+       ========================================================================== */
+    .seq-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .seq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .seq-item.correct-pos {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .seq-item.wrong-pos {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .seq-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-right: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .seq-text-wrap {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.92rem;
+    }
+
+    .seq-controls {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    /* ==========================================================================
+       GAME 3: SUSPICIOUS EMAIL & LOG INSPECTOR
+       ========================================================================== */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .artifact-box {
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .artifact-header {
+      color: var(--accent-gold);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .inspect-token {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: rgba(36, 52, 84, 0.55);
+      border: 1px dashed rgba(248, 250, 252, 0.25);
+      color: var(--text-primary);
+      padding: 0.45rem 0.65rem;
+      margin-bottom: 0.45rem;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .inspect-token:hover {
+      border-color: var(--accent-gold);
+      background: rgba(109, 40, 217, 0.28);
+    }
+
+    .inspect-token.flagged-red {
+      border-style: solid;
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .inspect-token.flagged-false {
+      border-style: solid;
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    /* ==========================================================================
+       GAME 4: SECURITY ARCHITECTURE TRADE-OFF SIMULATOR
+       ========================================================================== */
+    .budget-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-card);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .control-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .control-card:hover {
+      border-color: var(--accent-indigo-light);
+    }
+
+    .control-card.selected {
+      border-color: var(--accent-gold);
+      background: rgba(229, 168, 35, 0.15);
+    }
+
+    .control-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .cost-pill {
+      background: var(--accent-indigo);
+      color: #fff;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       FOOTER: TEAMS / SHAREPOINT COMPATIBILITY DIAGNOSTIC BADGE
+       ========================================================================== */
+    .diag-footer {
+      margin-top: 2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .diag-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .diag-pill {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .diag-ok {
+      border-color: var(--success);
+      color: #6EE7B7;
+    }
+
+    .diag-warn {
+      border-color: var(--warning);
+      color: #FCD34D;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--accent-gold);
+      color: #121b2e;
+      font-weight: 700;
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER: TITLE, SMART TARGET, BLOOM'S BADGES & LIVE TELEMETRY
+       ======================================================================== -->
+  <header class="dojo-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="dojo-title-group">
+          <h1 id="ui-topic-title">Cybersecurity &amp; Network Threats — Topic Dojo</h1>
+          <p class="dojo-subtitle" id="ui-cohort-meta">Level 2 / Level 3 Digital &amp; IT • 25–30 Minute Interactive Lab</p>
+        </div>
+
+        <div class="telemetry-panel" aria-label="Student Progress Telemetry">
+          <label for="student-name" class="sr-only">Student Name or ID</label>
+          <input
+            type="text"
+            id="student-name"
+            class="student-input"
+            placeholder="Enter Name / ID (Optional)"
+            maxlength="40"
+          />
+          <div class="belt-badge" id="ui-belt-badge" title="Current Dojo Belt Rank">
+            <span class="belt-swatch" id="ui-belt-swatch" style="background:#F8FAFC;"></span>
+            <span id="ui-belt-name">White Belt</span>
+          </div>
+          <div class="xp-box" id="ui-xp-display">0 XP</div>
+        </div>
+      </div>
+
+      <div class="smart-banner" role="region" aria-label="SMART Target">
+        <strong>SMART Target:</strong>
+        <span id="ui-smart-target"></span>
+      </div>
+
+      <div class="bloom-row" id="ui-bloom-badges" aria-label="Bloom's Taxonomy Objectives"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         CONTROL BAR: DIFFICULTY TIERS & MS TEAMS SUMMARY ACTIONS
+         ====================================================================== -->
+    <section class="control-bar" aria-label="Difficulty Mode and Session Actions">
+      <div class="tier-selector-group" role="group" aria-label="Select Difficulty Tier">
+        <span class="tier-label">Difficulty Tier:</span>
+        <button type="button" class="btn btn-tier" data-tier="foundation" id="tier-foundation">
+          Foundation (Scaffolded)
+        </button>
+        <button type="button" class="btn btn-tier active" data-tier="standard" id="tier-standard">
+          Standard Dojo
+        </button>
+        <button type="button" class="btn btn-tier" data-tier="blackbelt" id="tier-blackbelt">
+          Black Belt (Stretch +25% XP)
+        </button>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" class="btn btn-gold" id="btn-copy-summary">
+          Copy Summary for MS Teams
+        </button>
+        <button type="button" class="btn" id="btn-download-summary">
+          Download .txt Receipt
+        </button>
+        <button type="button" class="btn btn-purple" id="btn-weakest-game">
+          Jump to Weakest Game
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-reset-dojo">
+          Reset Dojo
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DRAWERS: WORKED EXAMPLE SCAFFOLDING & SENSEI VIDEO HUB
+         ====================================================================== -->
+    <section class="drawer-grid" aria-label="Learning Scaffolds and Video Hub">
+      <!-- Drawer 1: Scaffold & Worked Example -->
+      <div class="drawer-card">
+        <button
+          type="button"
+          class="drawer-header"
+          id="toggle-scaffold"
+          aria-expanded="false"
+          aria-controls="scaffold-content"
+        >
+          <span>Scaffold &amp; Worked Example Drawer ("I Do / We Do" Support — Tracks Hints Used)</span>
+          <span id="scaffold-arrow">+ Expand</span>
+        </button>
+        <div class="drawer-body hidden" id="scaffold-content">
+          <div class="scaffold-columns" id="ui-scaffold-columns"></div>
+          <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+            <button type="button" class="btn btn-purple" id="btn-reveal-clue">
+              Reveal Tactical Clue (+1 Hint Used)
+            </button>
+            <span id="ui-hints-counter" style="font-size: 0.85rem; color: var(--accent-gold); font-weight: 700;">
+              Hints Used: 0
+            </span>
+          </div>
+          <div id="ui-tactical-clue-box" class="feedback-box hidden" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Drawer 2: Sensei Video Hub -->
+      <div class="drawer-card">
+        <button
+          type="button"
+          class="drawer-header"
+          id="toggle-videos"
+          aria-expanded="false"
+          aria-controls="video-content"
+        >
+          <span>Sensei Briefing &amp; Video Hub (Micro-Lessons + Direct YouTube Fallbacks)</span>
+          <span id="video-arrow">+ Expand</span>
+        </button>
+        <div class="drawer-body hidden" id="video-content">
+          <div class="video-grid" id="ui-video-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MINI-GAME NAVIGATION TABS
+         ====================================================================== -->
+    <nav class="game-nav" aria-label="Dojo Mini-Games">
+      <button type="button" class="game-tab active" data-game="1" id="tab-game-1">
+        <div class="game-tab-top"><span>Game 1 • Remember/Understand</span><span id="status-g1">0/5</span></div>
+        <div class="game-tab-title">Threat Match Arena</div>
+        <div class="game-tab-score" id="score-g1">Score: 0 pts</div>
+      </button>
+
+      <button type="button" class="game-tab" data-game="2" id="tab-game-2">
+        <div class="game-tab-top"><span>Game 2 • Apply</span><span id="status-g2">Pending</span></div>
+        <div class="game-tab-title">Incident Response Sequencer</div>
+        <div class="game-tab-score" id="score-g2">Score: 0 pts</div>
+      </button>
+
+      <button type="button" class="game-tab" data-game="3" id="tab-game-3">
+        <div class="game-tab-top"><span>Game 3 • Analyse</span><span id="status-g3">0/4 Flags</span></div>
+        <div class="game-tab-title">Email &amp; Log Inspector</div>
+        <div class="game-tab-score" id="score-g3">Score: 0 pts</div>
+      </button>
+
+      <button type="button" class="game-tab" data-game="4" id="tab-game-4">
+        <div class="game-tab-top"><span>Game 4 • Evaluate/Create</span><span id="status-g4">Pending</span></div>
+        <div class="game-tab-title">Security Trade-Off Simulator</div>
+        <div class="game-tab-score" id="score-g4">Score: 0 pts</div>
+      </button>
+    </nav>
+
+    <!-- ======================================================================
+         ACTIVE MINI-GAME ARENA
+         ====================================================================== -->
+    <section class="arena-panel" aria-label="Active Mini-Game Workspace">
+      <!-- GAME 1 PANEL -->
+      <div id="panel-game-1">
+        <div class="arena-header">
+          <div>
+            <h2>Game 1: Threat Match Arena</h2>
+            <p class="arena-desc">Select a real-world attack scenario on the left, then select its matching threat category on the right.</p>
+          </div>
+          <button type="button" class="btn" id="btn-reset-g1">Shuffle / Retry Game 1</button>
+        </div>
+        <div class="tier-hint-banner" id="g1-tier-note"></div>
+        <div class="match-grid">
+          <div class="match-col">
+            <h3>1. Attack Scenarios</h3>
+            <div class="match-list" id="g1-scenarios"></div>
+          </div>
+          <div class="match-col">
+            <h3>2. Threat Classifications</h3>
+            <div class="match-list" id="g1-threats"></div>
+          </div>
+        </div>
+        <div class="feedback-box" id="g1-feedback" aria-live="polite">
+          Select a scenario on the left to begin matching.
+        </div>
+      </div>
+
+      <!-- GAME 2 PANEL -->
+      <div id="panel-game-2" class="hidden">
+        <div class="arena-header">
+          <div>
+            <h2>Game 2: Malware Incident Response Sequencer</h2>
+            <p class="arena-desc">A college workstation is infected with active ransomware. Order the 5 response steps from first action (1) to final action (5) using the Move buttons.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn-gold" id="btn-check-g2">Verify Sequence</button>
+            <button type="button" class="btn" id="btn-reset-g2">Shuffle Steps</button>
+          </div>
+        </div>
+        <div class="tier-hint-banner" id="g2-tier-note"></div>
+        <ul class="seq-list" id="g2-list"></ul>
+        <div class="feedback-box" id="g2-feedback" aria-live="polite">
+          Arrange the 5 steps in logical incident-response order, then click <strong>Verify Sequence</strong>.
+        </div>
+      </div>
+
+      <!-- GAME 3 PANEL -->
+      <div id="panel-game-3" class="hidden">
+        <div class="arena-header">
+          <div>
+            <h2>Game 3: Suspicious Email &amp; Server Log Inspector</h2>
+            <p class="arena-desc">Click on every suspicious red flag across the email header and authentication log below. Avoid flagging legitimate baseline entries!</p>
+          </div>
+          <button type="button" class="btn" id="btn-reset-g3">Reset Inspection</button>
+        </div>
+        <div class="tier-hint-banner" id="g3-tier-note"></div>
+        <div class="inspector-grid" id="g3-artifacts"></div>
+        <div class="feedback-box" id="g3-feedback" aria-live="polite">
+          Click any line in the simulated email or server log to inspect and flag suspicious indicators.
+        </div>
+      </div>
+
+      <!-- GAME 4 PANEL -->
+      <div id="panel-game-4" class="hidden">
+        <div class="arena-header">
+          <div>
+            <h2>Game 4: College Network Security Trade-Off Simulator</h2>
+            <p class="arena-desc" id="g4-scenario-prompt"></p>
+          </div>
+          <button type="button" class="btn btn-gold" id="btn-eval-g4">Evaluate Architecture</button>
+        </div>
+        <div class="tier-hint-banner" id="g4-tier-note"></div>
+        <div class="budget-bar">
+          <span>IT Security Budget: <span id="g4-budget-remaining" style="color:var(--accent-gold);">100</span> / <span id="g4-budget-max">100</span> Credits</span>
+          <span>Selected Controls: <span id="g4-selected-count">0</span></span>
+        </div>
+        <div class="controls-grid" id="g4-controls"></div>
+        <div class="feedback-box" id="g4-feedback" aria-live="polite">
+          Select the highest-impact controls within your credit budget, then click <strong>Evaluate Architecture</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER: MS TEAMS / SHAREPOINT COMPATIBILITY DIAGNOSTIC BADGE
+         ====================================================================== -->
+    <footer class="diag-footer" aria-label="Environment Compatibility Diagnostics">
+      <div>
+        <strong>Teams / Browser Runtime Check:</strong> Verify hosting readiness below.
+      </div>
+      <div class="diag-pills" id="ui-diag-pills">
+        <span class="diag-pill diag-ok">JS Engine: Active</span>
+        <span class="diag-pill" id="diag-clipboard">Clipboard: Checking...</span>
+        <span class="diag-pill" id="diag-storage">Storage: Checking...</span>
+        <span class="diag-pill" id="diag-frame">Context: Checking...</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. EDITABLE DOJO CONFIGURATION OBJECT
+       Teachers: Edit ONLY this object to adapt the Dojo to any IT/Computing topic!
+       ========================================================================== */
+    const DOJO_CONFIG = {
+      topicTitle: "Cybersecurity & Network Threats — Topic Dojo",
+      cohortMeta: "Level 2 / Level 3 Digital & IT • 25–30 Minute Interactive Lab",
+      smartTarget:
+        "Within 25 minutes, classify 5 common cyber threats, sequence a 5-step incident response plan, isolate 4 email/log indicators, and design a budget-compliant defence strategy scoring at least 75% overall.",
+      bloomObjectives: [
+        "L1–L2 Remember & Understand: Identify threat vectors",
+        "L3 Apply: Sequence malware containment",
+        "L4 Analyse: Audit phishing & server logs",
+        "L5 Evaluate: Justify security controls under budget"
+      ],
+      belts: [
+        { minXp: 0, name: "White Belt", color: "#F8FAFC" },
+        { minXp: 120, name: "Blue Belt", color: "#3B82F6" },
+        { minXp: 260, name: "Brown Belt", color: "#B45309" },
+        { minXp: 380, name: "Black Belt Master", color: "#E5A823" }
+      ],
+      scaffolds: [
+        {
+          title: "I Do: Worked Threat Analysis Example",
+          points: [
+            "Scenario: An email claims 'Your Microsoft 365 password expires in 2 hours' from support@micr0soft-help.co.",
+            "Indicator 1: Typosquatting domain ('micr0soft' uses a zero instead of 'o').",
+            "Indicator 2: Artificial urgency designed to bypass critical thinking -> Classification: Phishing."
+          ]
+        },
+        {
+          title: "We Do: Incident Containment Rule of Thumb",
+          points: [
+            "Always isolate infected hosts BEFORE wiping or restoring backups so malware cannot spread laterally.",
+            "Preserve volatile logs/evidence before rebooting systems.",
+            "Reset credentials only after the endpoint is clean."
+          ]
+        }
+      ],
+      tacticalClues: [
+        "Clue 1 (Threats): Look for whether the attack targets human trust (Phishing/Shoulder Surfing) or technical vulnerabilities (SQL Injection/DDoS).",
+        "Clue 2 (Sequencing): Containment (unplugging/isolating) always comes immediately after detection and before eradication or recovery.",
+        "Clue 3 (Logs): Standard HTTPS runs on port 443; repeated failed logins from an external IP at 03:14 AM signal brute-force probing.",
+        "Clue 4 (Budget): Multi-Factor Authentication (MFA) and Offline Backups block over 90% of common college credential and ransomware losses."
+      ],
+      videos: [
+        {
+          title: "Briefing 1: Phishing, Ransomware & Social Engineering Explained",
+          /* Swap VIDEO_ID below with any educational YouTube ID (e.g., NetworkChuck / Professor Messer) */
+          videoId: "dQw4w9WgXcQ",
+          watchUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          takeaways: [
+            "Social engineering exploits human urgency rather than software bugs.",
+            "Ransomware encrypts files and demands payment; offline backups neutralize leverage.",
+            "Always inspect the actual sender domain, not just the display name."
+          ]
+        },
+        {
+          title: "Briefing 2: Firewalls, Ports & Incident Containment Basics",
+          /* Swap VIDEO_ID below with your preferred networking/security clip */
+          videoId: "inWWhr5tnEA",
+          watchUrl: "https://www.youtube.com/watch?v=inWWhr5tnEA",
+          takeaways: [
+            "Firewalls filter traffic by IP address, port number, and protocol state.",
+            "Isolating an infected device stops malware spreading across college VLANs.",
+            "Audit logs record timestamps, source IPs, and failed authentication attempts."
+          ]
+        }
+      ],
+      game1: {
+        pairs: [
+          {
+            id: "phishing",
+            threat: "Phishing",
+            scenario: "Staff receive a fake IT helpdesk email urging them to click a link and re-enter their college login.",
+            clue: "Targets human trust via spoofed email links",
+            explanation: "Phishing uses deceptive messages to trick users into revealing credentials or installing malware."
+          },
+          {
+            id: "ransomware",
+            threat: "Ransomware",
+            scenario: "Shared network folders suddenly become encrypted with '.locked' extensions and a Bitcoin demand note appears.",
+            clue: "Encrypts files and demands payment",
+            explanation: "Ransomware denies access to data via encryption until a ransom is paid (or clean backups are restored)."
+          },
+          {
+            id: "ddos",
+            threat: "DDoS Attack",
+            scenario: "Thousands of hijacked botnet devices flood the college web portal with traffic, crashing it for real students.",
+            clue: "Overwhelms bandwidth/availability with botnet traffic",
+            explanation: "A Distributed Denial of Service (DDoS) exhausts server or network capacity using multiple compromised systems."
+          },
+          {
+            id: "sqli",
+            threat: "SQL Injection",
+            scenario: "An attacker types `' OR '1'='1` into an unvalidated website login box to bypass authentication and dump database rows.",
+            clue: "Malicious database query inside an input field",
+            explanation: "SQL Injection occurs when unsanitized user input manipulates backend database commands."
+          },
+          {
+            id: "shoulder",
+            threat: "Shoulder Surfing",
+            scenario: "Someone stands behind a receptionist in an open corridor and memorizes their PIN as they type it.",
+            clue: "Physical observation of sensitive credentials",
+            explanation: "Shoulder surfing is a physical social-engineering technique where an attacker watches a victim enter confidential data."
+          }
+        ]
+      },
+      game2: {
+        steps: [
+          {
+            id: "step1",
+            text: "1. Detect & Triage: Confirm ransomware alert on Workstation PC-14 and note affected file shares.",
+            clue: "First step: Confirm the alert before acting."
+          },
+          {
+            id: "step2",
+            text: "2. Contain: Disconnect PC-14 from Ethernet/Wi-Fi immediately to stop lateral spread across VLANs.",
+            clue: "Second step: Stop the infection spreading to other PCs."
+          },
+          {
+            id: "step3",
+            text: "3. Eradicate: Boot into clean recovery media, wipe the compromised drive, and patch the entry vulnerability.",
+            clue: "Third step: Remove the malicious payload completely."
+          },
+          {
+            id: "step4",
+            text: "4. Recover: Restore clean files from immutable offline backups and reset compromised user passwords.",
+            clue: "Fourth step: Safely bring data and accounts back online."
+          },
+          {
+            id: "step5",
+            text: "5. Post-Incident Review: Document root cause, update firewall rules, and brief staff on lessons learned.",
+            clue: "Final step: Improve defences after service is restored."
+          }
+        ]
+      },
+      game3: {
+        emailItems: [
+          {
+            id: "e1",
+            text: "From: IT Service Desk <admin-reset@col1ege-portal-auth.com>",
+            isFlag: true,
+            clue: "Check the spelling of 'college' in the domain!",
+            reason: "RED FLAG: Typosquatted domain ('col1ege-portal-auth.com' uses the number '1' instead of 'l')."
+          },
+          {
+            id: "e2",
+            text: "Subject: URGENT: Account Suspension in 30 Minutes — Verify Now",
+            isFlag: true,
+            clue: "High-pressure countdowns are classic social engineering.",
+            reason: "RED FLAG: Artificial urgency designed to panic the user into bypassing verification checks."
+          },
+          {
+            id: "e3",
+            text: "Date: Thursday, 10 Dec 2026 09:15:02 +0000",
+            isFlag: false,
+            reason: "LEGITIMATE: Standard working-hours timestamp header with valid timezone offset."
+          },
+          {
+            id: "e4",
+            text: "Link: http://185.203.119.44/login.php?redirect=office365",
+            isFlag: true,
+            clue: "Unencrypted HTTP pointing to a raw external IP address.",
+            reason: "RED FLAG: Credential harvesting link using raw IP address over unencrypted HTTP instead of official college HTTPS domain."
+          }
+        ],
+        logItems: [
+          {
+            id: "l1",
+            text: "[09:10:12] ALLOW TCP 10.24.12.8 -> 172.16.0.10:443 (HTTPS Student Portal)",
+            isFlag: false,
+            reason: "LEGITIMATE: Normal internal student VLAN traffic to port 443 (HTTPS)."
+          },
+          {
+            id: "l2",
+            text: "[03:14:49] FAIL_AUTH user=admin src=91.240.118.22 port=22 (47 attempts in 10s)",
+            isFlag: true,
+            clue: "Look at the time (03:14 AM), port 22 (SSH), and 47 rapid failures.",
+            reason: "RED FLAG: Automated SSH brute-force attack against the 'admin' account from an external IP at 3:14 AM."
+          },
+          {
+            id: "l3",
+            text: "[09:12:05] ALLOW UDP 10.24.12.15 -> 10.24.0.2:53 (Internal DNS Query)",
+            isFlag: false,
+            reason: "LEGITIMATE: Standard internal DNS resolution on UDP port 53."
+          }
+        ]
+      },
+      game4: {
+        scenario:
+          "Scenario: Your college has suffered recent phishing attempts and fears a ransomware outbreak across 600 student and staff PCs. You have a strict budget of 100 Credits. Select the optimal set of controls (max 100 Credits) that maximizes protection against credential theft and ransomware recovery.",
+        maxBudget: 100,
+        controls: [
+          {
+            id: "mfa",
+            name: "Enforce Multi-Factor Authentication (MFA)",
+            cost: 30,
+            impact: 35,
+            essential: true,
+            desc: "Blocks 99% of stolen-password logins across email and VPN.",
+            feedback: "High-value control: stops attackers even when phishing steals a password."
+          },
+          {
+            id: "backups",
+            name: "Immutable 3-2-1 Offline Backups",
+            cost: 35,
+            impact: 35,
+            essential: true,
+            desc: "Air-gapped daily backups that ransomware cannot encrypt.",
+            feedback: "Critical resilience control: guarantees recovery without paying ransom."
+          },
+          {
+            id: "segmentation",
+            name: "VLAN Network Segmentation",
+            cost: 25,
+            impact: 20,
+            essential: true,
+            desc: "Isolates student labs from staff finance and admin servers.",
+            feedback: "Strong containment control: limits lateral movement during a breach."
+          },
+          {
+            id: "usb",
+            name: "Physical USB Port Locks Only",
+            cost: 20,
+            impact: 5,
+            essential: false,
+            desc: "Blocks flash drives but does nothing against email phishing or network attacks.",
+            feedback: "Low ROI here: physical USB locks miss remote phishing and network vectors."
+          },
+          {
+            id: "siem",
+            name: "24/7 Enterprise SIEM License",
+            cost: 60,
+            impact: 15,
+            essential: false,
+            desc: "Expensive log analytics suite that consumes 60% of your budget.",
+            feedback: "Over-budget trap: consumes too many credits, forcing you to skip MFA or backups."
+          },
+          {
+            id: "awareness",
+            name: "Simulated Phishing & Staff Training",
+            cost: 10,
+            impact: 10,
+            essential: false,
+            desc: "Low-cost training to reduce click rates on suspicious links.",
+            feedback: "Great low-cost layer when paired with MFA and backups."
+          }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       2. APPLICATION STATE
+       ========================================================================== */
+    const state = {
+      tier: "standard", // 'foundation' | 'standard' | 'blackbelt'
+      activeGame: 1,
+      hintsUsed: 0,
+      clueIndex: 0,
+      scores: {
+        g1: 0,
+        g2: 0,
+        g3: 0,
+        g4: 0
+      },
+      // Game 1 state
+      g1SelectedScenario: null,
+      g1MatchedIds: new Set(),
+      g1ShuffledThreats: [],
+      // Game 2 state
+      g2CurrentSteps: [],
+      g2Checked: false,
+      // Game 3 state
+      g3FlaggedIds: new Set(),
+      g3FalsePositives: new Set(),
+      // Game 4 state
+      g4SelectedControls: new Set()
+    };
+
+    /* ==========================================================================
+       3. INITIALIZATION & RENDERING HELPERS
+       ========================================================================== */
+    function initDojo() {
+      // Populate static config metadata
+      document.getElementById("ui-topic-title").textContent = DOJO_CONFIG.topicTitle;
+      document.getElementById("ui-cohort-meta").textContent = DOJO_CONFIG.cohortMeta;
+      document.getElementById("ui-smart-target").textContent = DOJO_CONFIG.smartTarget;
+
+      // Bloom badges
+      const bloomContainer = document.getElementById("ui-bloom-badges");
+      bloomContainer.innerHTML = DOJO_CONFIG.bloomObjectives
+        .map((obj) => `<span class="bloom-badge">${escapeHtml(obj)}</span>`)
+        .join("");
+
+      // Scaffolds
+      const scaffoldContainer = document.getElementById("ui-scaffold-columns");
+      scaffoldContainer.innerHTML = DOJO_CONFIG.scaffolds
+        .map(
+          (s) => `
+          <div class="scaffold-box">
+            <h4>${escapeHtml(s.title)}</h4>
+            <ul>${s.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+          </div>`
+        )
+        .join("");
+
+      // Videos
+      const videoContainer = document.getElementById("ui-video-grid");
+      videoContainer.innerHTML = DOJO_CONFIG.videos
+        .map(
+          (v) => `
+          <article class="video-card">
+            <h4>${escapeHtml(v.title)}</h4>
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.videoId)}"
+                title="${escapeHtml(v.title)}"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <ul class="video-takeaways">
+              ${v.takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+            </ul>
+            <a class="video-fallback-link" href="${escapeHtml(v.watchUrl)}" target="_blank" rel="noopener noreferrer">
+              Open video in new tab (Fallback if iframe blocked) &nearr;
+            </a>
+          </article>`
+        )
+        .join("");
+
+      // Initialize games
+      resetGame1(false);
+      resetGame2(false);
+      resetGame3(false);
+      renderGame4();
+      updateTierNotes();
+      updateTelemetry();
+      runDiagnostics();
+      bindEvents();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast-banner");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3200);
+    }
+
+    /* ==========================================================================
+       4. XP, BELT RANK & DIFFICULTY TIER LOGIC
+       ========================================================================== */
+    function getTierMultiplier() {
+      if (state.tier === "blackbelt" && state.hintsUsed === 0) return 1.25;
+      return 1.0;
+    }
+
+    function calculateTotalXp() {
+      const raw = state.scores.g1 + state.scores.g2 + state.scores.g3 + state.scores.g4;
+      return Math.round(raw * getTierMultiplier());
+    }
+
+    function updateTelemetry() {
+      const totalXp = calculateTotalXp();
+      document.getElementById("ui-xp-display").textContent = `${totalXp} XP`;
+
+      // Determine Belt Rank
+      let currentBelt = DOJO_CONFIG.belts[0];
+      for (const belt of DOJO_CONFIG.belts) {
+        if (totalXp >= belt.minXp) currentBelt = belt;
+      }
+      document.getElementById("ui-belt-name").textContent = currentBelt.name;
+      document.getElementById("ui-belt-swatch").style.background = currentBelt.color;
+
+      // Update Tab Scores
+      document.getElementById("score-g1").textContent = `Score: ${state.scores.g1} / 100 pts`;
+      document.getElementById("status-g1").textContent = `${state.g1MatchedIds.size}/5`;
+
+      document.getElementById("score-g2").textContent = `Score: ${state.scores.g2} / 100 pts`;
+      document.getElementById("status-g2").textContent = state.scores.g2 === 100 ? "Mastered" : state.g2Checked ? "Checked" : "Pending";
+
+      document.getElementById("score-g3").textContent = `Score: ${state.scores.g3} / 100 pts`;
+      document.getElementById("status-g3").textContent = `${state.g3FlaggedIds.size}/4 Flags`;
+
+      document.getElementById("score-g4").textContent = `Score: ${state.scores.g4} / 100 pts`;
+      document.getElementById("status-g4").textContent = state.scores.g4 >= 80 ? "Optimal" : state.scores.g4 > 0 ? "Evaluated" : "Pending";
+
+      document.getElementById("ui-hints-counter").textContent = `Hints Used: ${state.hintsUsed}`;
+    }
+
+    function updateTierNotes() {
+      const notes = {
+        foundation: {
+          g1: "Foundation Mode Active: Structural clues are highlighted under each scenario to help you match threats.",
+          g2: "Foundation Mode Active: Step order hints are displayed beneath each incident response action.",
+          g3: "Foundation Mode Active: Suspicious lines include subtle hints when hovered or inspected.",
+          g4: "Foundation Mode Active: Essential high-impact controls are tagged [Recommended] to guide your budget."
+        },
+        standard: {
+          g1: "Standard Dojo Mode: Match all 5 scenarios to their exact cyber threat category.",
+          g2: "Standard Dojo Mode: Sequence all 5 incident response steps in strict operational order.",
+          g3: "Standard Dojo Mode: Find all 4 red flags without triggering false positives on safe logs.",
+          g4: "Standard Dojo Mode: Build a defence plan within 100 Credits that stops phishing and ransomware."
+        },
+        blackbelt: {
+          g1: "Black Belt Stretch Mode: Zero clues shown. Complete with 0 hints across the Dojo for +25% Mastery XP!",
+          g2: "Black Belt Stretch Mode: Every step must be in exact sequence on verification for full marks.",
+          g3: "Black Belt Stretch Mode: False positives deduct 15 points each—verify every header carefully.",
+          g4: "Black Belt Stretch Mode: Maximize protection efficiency while keeping at least 10 Credits in reserve."
+        }
+      };
+
+      document.getElementById("g1-tier-note").textContent = notes[state.tier].g1;
+      document.getElementById("g2-tier-note").textContent = notes[state.tier].g2;
+      document.getElementById("g3-tier-note").textContent = notes[state.tier].g3;
+      document.getElementById("g4-tier-note").textContent = notes[state.tier].g4;
+
+      // Re-render active game elements so tier-specific scaffolds show/hide immediately
+      renderGame1();
+      renderGame2();
+      renderGame3();
+      renderGame4();
+    }
+
+    /* ==========================================================================
+       5. GAME 1: THREAT MATCH ARENA (CLICK/TAP ACCESSIBLE)
+       ========================================================================== */
+    function resetGame1(announce = true) {
+      state.g1SelectedScenario = null;
+      state.g1MatchedIds.clear();
+      state.scores.g1 = 0;
+      state.g1ShuffledThreats = shuffleArray(DOJO_CONFIG.game1.pairs);
+      renderGame1();
+      updateTelemetry();
+      if (announce) {
+        setFeedback("g1-feedback", "Game 1 shuffled. Select a scenario on the left to start.", "");
+      }
+    }
+
+    function renderGame1() {
+      const scenContainer = document.getElementById("g1-scenarios");
+      const threatContainer = document.getElementById("g1-threats");
+
+      scenContainer.innerHTML = DOJO_CONFIG.game1.pairs
+        .map((item) => {
+          const isMatched = state.g1MatchedIds.has(item.id);
+          const isSelected = state.g1SelectedScenario === item.id;
+          const clueHtml =
+            state.tier === "foundation"
+              ? `<span class="clue-tag">Clue: ${escapeHtml(item.clue)}</span>`
+              : "";
+          return `
+            <button
+              type="button"
+              class="match-item ${isMatched ? "matched" : ""} ${isSelected ? "selected" : ""}"
+              data-scen-id="${item.id}"
+              ${isMatched ? "disabled" : ""}
+            >
+              <div>${isMatched ? "&#10003; " : ""}${escapeHtml(item.scenario)}</div>
+              ${clueHtml}
+            </button>`;
+        })
+        .join("");
+
+      threatContainer.innerHTML = state.g1ShuffledThreats
+        .map((item) => {
+          const isMatched = state.g1MatchedIds.has(item.id);
+          return `
+            <button
+              type="button"
+              class="match-item ${isMatched ? "matched" : ""}"
+              data-threat-id="${item.id}"
+              ${isMatched ? "disabled" : ""}
+            >
+              <strong>${isMatched ? "&#10003; " : ""}${escapeHtml(item.threat)}</strong>
+            </button>`;
+        })
+        .join("");
+
+      // Attach listeners
+      scenContainer.querySelectorAll("button[data-scen-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.g1SelectedScenario = btn.dataset.scenId;
+          renderGame1();
+          setFeedback("g1-feedback", "Scenario selected! Now click the matching Threat Classification on the right.", "");
+        });
+      });
+
+      threatContainer.querySelectorAll("button[data-threat-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!state.g1SelectedScenario) {
+            setFeedback("g1-feedback", "First click an Attack Scenario on the left column.", "error");
+            return;
+          }
+          const chosenThreatId = btn.dataset.threatId;
+          const pairObj = DOJO_CONFIG.game1.pairs.find((p) => p.id === state.g1SelectedScenario);
+
+          if (chosenThreatId === state.g1SelectedScenario) {
+            state.g1MatchedIds.add(chosenThreatId);
+            state.g1SelectedScenario = null;
+            state.scores.g1 = state.g1MatchedIds.size * 20;
+            renderGame1();
+            updateTelemetry();
+            setFeedback(
+              "g1-feedback",
+              `Correct! ${pairObj.threat}: ${pairObj.explanation} (${state.g1MatchedIds.size}/5 matched)`,
+              "success"
+            );
+          } else {
+            const wrongObj = DOJO_CONFIG.game1.pairs.find((p) => p.id === chosenThreatId);
+            setFeedback(
+              "g1-feedback",
+              `Not quite — ${wrongObj.threat} does not fit that scenario. Hint: ${pairObj.clue}. Try again!`,
+              "error"
+            );
+          }
+        });
+      });
+    }
+
+    /* ==========================================================================
+       6. GAME 2: INCIDENT RESPONSE SEQUENCER
+       ========================================================================== */
+    function resetGame2(announce = true) {
+      state.g2CurrentSteps = shuffleArray(DOJO_CONFIG.game2.steps);
+      // Ensure shuffled order isn't accidentally already solved
+      if (state.g2CurrentSteps.every((s, idx) => s.id === DOJO_CONFIG.game2.steps[idx].id)) {
+        state.g2CurrentSteps.reverse();
+      }
+      state.g2Checked = false;
+      state.scores.g2 = 0;
+      renderGame2();
+      updateTelemetry();
+      if (announce) {
+        setFeedback("g2-feedback", "Steps shuffled. Use Move Up / Move Down to order the containment workflow.", "");
+      }
+    }
+
+    function renderGame2() {
+      const listEl = document.getElementById("g2-list");
+      listEl.innerHTML = state.g2CurrentSteps
+        .map((step, idx) => {
+          const cleanText = step.text.replace(/^\d+\.\s*/, "");
+          const isCorrectPos = state.g2Checked && step.id === DOJO_CONFIG.game2.steps[idx].id;
+          const statusClass = state.g2Checked ? (isCorrectPos ? "correct-pos" : "wrong-pos") : "";
+          const clueHtml =
+            state.tier === "foundation"
+              ? `<div class="clue-tag">${escapeHtml(step.clue)}</div>`
+              : "";
+
+          return `
+            <li class="seq-item ${statusClass}">
+              <div class="seq-text-wrap">
+                <span class="seq-step-num">${idx + 1}</span>
+                <div>
+                  <div>${escapeHtml(cleanText)}</div>
+                  ${clueHtml}
+                </div>
+              </div>
+              <div class="seq-controls">
+                <button type="button" class="btn" data-move="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""} aria-label="Move step ${idx + 1} up">
+                  &uarr; Up
+                </button>
+                <button type="button" class="btn" data-move="down" data-idx="${idx}" ${idx === state.g2CurrentSteps.length - 1 ? "disabled" : ""} aria-label="Move step ${idx + 1} down">
+                  &darr; Down
+                </button>
+              </div>
+            </li>`;
+        })
+        .join("");
+
+      listEl.querySelectorAll("button[data-move]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const dir = btn.dataset.move;
+          const swapIdx = dir === "up" ? idx - 1 : idx + 1;
+          if (swapIdx < 0 || swapIdx >= state.g2CurrentSteps.length) return;
+
+          const temp = state.g2CurrentSteps[idx];
+          state.g2CurrentSteps[idx] = state.g2CurrentSteps[swapIdx];
+          state.g2CurrentSteps[swapIdx] = temp;
+          state.g2Checked = false;
+          renderGame2();
+        });
+      });
+    }
+
+    function checkGame2() {
+      state.g2Checked = true;
+      let correctCount = 0;
+      state.g2CurrentSteps.forEach((step, idx) => {
+        if (step.id === DOJO_CONFIG.game2.steps[idx].id) correctCount++;
+      });
+
+      state.scores.g2 = correctCount * 20;
+      renderGame2();
+      updateTelemetry();
+
+      if (correctCount === 5) {
+        setFeedback(
+          "g2-feedback",
+          "100% Spot On! You detected the threat, isolated the infected host before lateral spread, eradicated the payload, restored clean offline backups, and logged lessons learned.",
+          "success"
+        );
+      } else {
+        setFeedback(
+          "g2-feedback",
+          `You placed ${correctCount} out of 5 steps in the right position (highlighted in green). Remember: Detect -> Contain (isolate network) -> Eradicate -> Recover -> Review.`,
+          "error"
+        );
+      }
+    }
+
+    /* ==========================================================================
+       7. GAME 3: EMAIL & SERVER LOG INSPECTOR
+       ========================================================================== */
+    function resetGame3(announce = true) {
+      state.g3FlaggedIds.clear();
+      state.g3FalsePositives.clear();
+      state.scores.g3 = 0;
+      renderGame3();
+      updateTelemetry();
+      if (announce) {
+        setFeedback("g3-feedback", "Inspection reset. Click suspicious indicators in the email and log panels.", "");
+      }
+    }
+
+    function renderGame3() {
+      const container = document.getElementById("g3-artifacts");
+      const allItems = [...DOJO_CONFIG.game3.emailItems, ...DOJO_CONFIG.game3.logItems];
+
+      const renderTokens = (items) =>
+        items
+          .map((item) => {
+            const isFlaggedRed = state.g3FlaggedIds.has(item.id);
+            const isFlaggedFalse = state.g3FalsePositives.has(item.id);
+            let cls = "inspect-token";
+            let prefix = "[Inspect] ";
+            if (isFlaggedRed) {
+              cls += " flagged-red";
+              prefix = "[RED FLAG CONFIRMED] ";
+            } else if (isFlaggedFalse) {
+              cls += " flagged-false";
+              prefix = "[SAFE ENTRY] ";
+            }
+            const clueHtml =
+              state.tier === "foundation" && item.isFlag && !isFlaggedRed
+                ? `<div class="clue-tag">${escapeHtml(item.clue)}</div>`
+                : "";
+
+            return `
+              <button type="button" class="${cls}" data-inspect-id="${item.id}">
+                <div><strong>${prefix}</strong>${escapeHtml(item.text)}</div>
+                ${clueHtml}
+              </button>`;
+          })
+          .join("");
+
+      container.innerHTML = `
+        <div class="artifact-box">
+          <div class="artifact-header">Artifact A: Suspicious Staff Email Header</div>
+          ${renderTokens(DOJO_CONFIG.game3.emailItems)}
+        </div>
+        <div class="artifact-box">
+          <div class="artifact-header">Artifact B: Firewall &amp; Auth Server Log</div>
+          ${renderTokens(DOJO_CONFIG.game3.logItems)}
+        </div>
+      `;
+
+      container.querySelectorAll("button[data-inspect-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.inspectId;
+          const item = allItems.find((x) => x.id === id);
+          if (!item) return;
+
+          if (item.isFlag) {
+            state.g3FlaggedIds.add(id);
+            recalcGame3Score();
+            renderGame3();
+            updateTelemetry();
+            setFeedback("g3-feedback", `${item.reason} (${state.g3FlaggedIds.size}/4 red flags found)`, "success");
+          } else {
+            state.g3FalsePositives.add(id);
+            recalcGame3Score();
+            renderGame3();
+            updateTelemetry();
+            setFeedback("g3-feedback", `${item.reason} (False positive penalty applied!)`, "error");
+          }
+        });
+      });
+    }
+
+    function recalcGame3Score() {
+      const penalty = state.tier === "blackbelt" ? 15 : 10;
+      const raw = state.g3FlaggedIds.size * 25 - state.g3FalsePositives.size * penalty;
+      state.scores.g3 = Math.max(0, raw);
+    }
+
+    /* ==========================================================================
+       8. GAME 4: SECURITY ARCHITECTURE TRADE-OFF SIMULATOR
+       ========================================================================== */
+    function renderGame4() {
+      document.getElementById("g4-scenario-prompt").textContent = DOJO_CONFIG.game4.scenario;
+      document.getElementById("g4-budget-max").textContent = DOJO_CONFIG.game4.maxBudget;
+
+      let spent = 0;
+      state.g4SelectedControls.forEach((id) => {
+        const ctrl = DOJO_CONFIG.game4.controls.find((c) => c.id === id);
+        if (ctrl) spent += ctrl.cost;
+      });
+      const remaining = DOJO_CONFIG.game4.maxBudget - spent;
+      document.getElementById("g4-budget-remaining").textContent = remaining;
+      document.getElementById("g4-selected-count").textContent = state.g4SelectedControls.size;
+
+      const grid = document.getElementById("g4-controls");
+      grid.innerHTML = DOJO_CONFIG.game4.controls
+        .map((ctrl) => {
+          const selected = state.g4SelectedControls.has(ctrl.id);
+          const recBadge =
+            state.tier === "foundation" && ctrl.essential
+              ? `<span class="clue-tag">[Recommended High-ROI Control]</span>`
+              : "";
+          return `
+            <button
+              type="button"
+              class="control-card ${selected ? "selected" : ""}"
+              data-ctrl-id="${ctrl.id}"
+              aria-pressed="${selected}"
+            >
+              <div class="control-card-top">
+                <span>${selected ? "&#10003; " : ""}${escapeHtml(ctrl.name)}</span>
+                <span class="cost-pill">${ctrl.cost} Credits</span>
+              </div>
+              <p style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(ctrl.desc)}</p>
+              ${recBadge}
+            </button>`;
+        })
+        .join("");
+
+      grid.querySelectorAll("button[data-ctrl-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.ctrlId;
+          const ctrl = DOJO_CONFIG.game4.controls.find((c) => c.id === id);
+          if (state.g4SelectedControls.has(id)) {
+            state.g4SelectedControls.delete(id);
+          } else {
+            if (remaining < ctrl.cost) {
+              setFeedback(
+                "g4-feedback",
+                `Insufficient budget! ${ctrl.name} costs ${ctrl.cost} Credits, but you only have ${remaining} Credits left.`,
+                "error"
+              );
+              return;
+            }
+            state.g4SelectedControls.add(id);
+          }
+          renderGame4();
+        });
+      });
+    }
+
+    function evaluateGame4() {
+      if (state.g4SelectedControls.size === 0) {
+        setFeedback("g4-feedback", "Select at least one security control before evaluating your architecture.", "error");
+        return;
+      }
+
+      let totalImpact = 0;
+      let totalSpent = 0;
+      const notes = [];
+
+      state.g4SelectedControls.forEach((id) => {
+        const ctrl = DOJO_CONFIG.game4.controls.find((c) => c.id === id);
+        if (ctrl) {
+          totalImpact += ctrl.impact;
+          totalSpent += ctrl.cost;
+          notes.push(ctrl.feedback);
+        }
+      });
+
+      const remaining = DOJO_CONFIG.game4.maxBudget - totalSpent;
+      if (state.tier === "blackbelt" && remaining < 10) {
+        totalImpact = Math.max(0, totalImpact - 15);
+        notes.push("Black Belt Reserve Penalty (-15 pts): You left fewer than 10 Credits in emergency reserve.");
+      }
+
+      state.scores.g4 = Math.min(100, totalImpact);
+      updateTelemetry();
+
+      const isStrong = state.scores.g4 >= 80;
+      setFeedback(
+        "g4-feedback",
+        `Architecture Score: ${state.scores.g4}/100 (${totalSpent} Credits spent, ${remaining} remaining). ${notes.join(" ")}`,
+        isStrong ? "success" : "error"
+      );
+    }
+
+    /* ==========================================================================
+       9. UI HELPERS, EXPORT SUMMARY & DIAGNOSTICS
+       ========================================================================== */
+    function setFeedback(elId, text, type) {
+      const box = document.getElementById(elId);
+      box.innerHTML = escapeHtml(text);
+      box.classList.remove("success", "error");
+      if (type) box.classList.add(type);
+    }
+
+    function switchGameTab(gameNum) {
+      state.activeGame = Number(gameNum);
+      [1, 2, 3, 4].forEach((n) => {
+        document.getElementById(`panel-game-${n}`).classList.toggle("hidden", n !== state.activeGame);
+        document.getElementById(`tab-game-${n}`).classList.toggle("active", n === state.activeGame);
+      });
+    }
+
+    function buildSessionSummaryText() {
+      const student = document.getElementById("student-name").value.trim() || "Anonymous Learner";
+      const belt = document.getElementById("ui-belt-name").textContent;
+      const totalXp = calculateTotalXp();
+      const timestamp = new Date().toLocaleString("en-GB");
+
+      return [
+        `=== ${DOJO_CONFIG.topicTitle} — SESSION RECEIPT ===`,
+        `Student: ${student}`,
+        `Timestamp: ${timestamp}`,
+        `Difficulty Tier: ${state.tier.toUpperCase()}`,
+        `Belt Rank: ${belt} (${totalXp} XP)`,
+        `Hints Used: ${state.hintsUsed}`,
+        `--------------------------------------------------`,
+        `Game 1 (Threat Match Arena): ${state.scores.g1} / 100`,
+        `Game 2 (Incident Sequencer): ${state.scores.g2} / 100`,
+        `Game 3 (Email & Log Inspector): ${state.scores.g3} / 100`,
+        `Game 4 (Security Trade-Offs): ${state.scores.g4} / 100`,
+        `==================================================`
+      ].join("\n");
+    }
+
+    function copySummaryToClipboard() {
+      const text = buildSessionSummaryText();
+      // Fallback-safe clipboard copy for sandboxed iframes (Teams/SharePoint)
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+      document.body.removeChild(textarea);
+
+      if (copied) {
+        showToast("Session summary copied! Paste directly into MS Teams.");
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast("Session summary copied to clipboard!"))
+          .catch(() => showToast("Clipboard blocked by iframe — use 'Download .txt Receipt'."));
+      } else {
+        showToast("Clipboard restricted — click 'Download .txt Receipt' instead.");
+      }
+    }
+
+    function downloadSummaryTxt() {
+      const text = buildSessionSummaryText();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Cybersecurity_Dojo_Receipt.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded Cybersecurity_Dojo_Receipt.txt");
+    }
+
+    function runDiagnostics() {
+      // Clipboard check
+      const clipPill = document.getElementById("diag-clipboard");
+      if (navigator.clipboard || document.queryCommandSupported("copy")) {
+        clipPill.textContent = "Clipboard: Ready";
+        clipPill.classList.add("diag-ok");
+      } else {
+        clipPill.textContent = "Clipboard: Fallback (.txt)";
+        clipPill.classList.add("diag-warn");
+      }
+
+      // LocalStorage check (can be blocked in strict sandboxed iframes)
+      const storePill = document.getElementById("diag-storage");
+      try {
+        const testKey = "__dojo_test__";
+        window.localStorage.setItem(testKey, "1");
+        window.localStorage.removeItem(testKey);
+        storePill.textContent = "Storage: Available";
+        storePill.classList.add("diag-ok");
+      } catch (e) {
+        storePill.textContent = "Storage: Sandboxed (In-Memory OK)";
+        storePill.classList.add("diag-warn");
+      }
+
+      // Frame context check
+      const framePill = document.getElementById("diag-frame");
+      if (window.self !== window.top) {
+        framePill.textContent = "Context: Embedded Iframe (Teams/SP)";
+        framePill.classList.add("diag-ok");
+      } else {
+        framePill.textContent = "Context: Top-Level Browser Tab";
+        framePill.classList.add("diag-ok");
+      }
+    }
+
+    /* ==========================================================================
+       10. EVENT LISTENERS
+       ========================================================================== */
+    function bindEvents() {
+      // Difficulty tiers
+      document.querySelectorAll(".btn-tier").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".btn-tier").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.tier = btn.dataset.tier;
+          updateTierNotes();
+          updateTelemetry();
+          showToast(`Switched to ${btn.textContent.trim()}`);
+        });
+      });
+
+      // Drawers
+      document.getElementById("toggle-scaffold").addEventListener("click", function () {
+        const body = document.getElementById("scaffold-content");
+        const isHidden = body.classList.toggle("hidden");
+        this.setAttribute("aria-expanded", String(!isHidden));
+        document.getElementById("scaffold-arrow").textContent = isHidden ? "+ Expand" : "- Collapse";
+      });
+
+      document.getElementById("toggle-videos").addEventListener("click", function () {
+        const body = document.getElementById("video-content");
+        const isHidden = body.classList.toggle("hidden");
+        this.setAttribute("aria-expanded", String(!isHidden));
+        document.getElementById("video-arrow").textContent = isHidden ? "+ Expand" : "- Collapse";
+      });
+
+      // Tactical Clue button
+      document.getElementById("btn-reveal-clue").addEventListener("click", () => {
+        state.hintsUsed++;
+        const clue = DOJO_CONFIG.tacticalClues[state.clueIndex % DOJO_CONFIG.tacticalClues.length];
+        state.clueIndex++;
+        const box = document.getElementById("ui-tactical-clue-box");
+        box.classList.remove("hidden");
+        box.textContent = clue;
+        updateTelemetry();
+      });
+
+      // Game navigation tabs
+      document.querySelectorAll(".game-tab").forEach((tab) => {
+        tab.addEventListener("click", () => switchGameTab(tab.dataset.game));
+      });
+
+      // Game buttons
+      document.getElementById("btn-reset-g1").addEventListener("click", () => resetGame1(true));
+      document.getElementById("btn-check-g2").addEventListener("click", checkGame2);
+      document.getElementById("btn-reset-g2").addEventListener("click", () => resetGame2(true));
+      document.getElementById("btn-reset-g3").addEventListener("click", () => resetGame3(true));
+      document.getElementById("btn-eval-g4").addEventListener("click", evaluateGame4);
+
+      // Summary & global controls
+      document.getElementById("btn-copy-summary").addEventListener("click", copySummaryToClipboard);
+      document.getElementById("btn-download-summary").addEventListener("click", downloadSummaryTxt);
+
+      document.getElementById("btn-weakest-game").addEventListener("click", () => {
+        const entries = [
+          { num: 1, score: state.scores.g1 },
+          { num: 2, score: state.scores.g2 },
+          { num: 3, score: state.scores.g3 },
+          { num: 4, score: state.scores.g4 }
+        ];
+        entries.sort((a, b) => a.score - b.score);
+        switchGameTab(entries[0].num);
+        showToast(`Jumped to Game ${entries[0].num} (Lowest current score: ${entries[0].score} pts)`);
+      });
+
+      document.getElementById("btn-reset-dojo").addEventListener("click", () => {
+        state.hintsUsed = 0;
+        state.clueIndex = 0;
+        state.g4SelectedControls.clear();
+        state.scores.g4 = 0;
+        document.getElementById("ui-tactical-clue-box").classList.add("hidden");
+        resetGame1(true);
+        resetGame2(true);
+        resetGame3(true);
+        renderGame4();
+        setFeedback("g4-feedback", "Select the highest-impact controls within your credit budget, then click Evaluate Architecture.", "");
+        updateTelemetry();
+        showToast("All Dojo progress has been reset.");
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", initDojo);
+  </script>
+</body>
+</html>
