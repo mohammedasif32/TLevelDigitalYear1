@@ -1,2 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T Level Digital Year 1 | Cadbury Sixth Form College</title>
+<style>
+:root{--deep:#121b2e;--navy:#1D2A44;--card:#243454;--line:#3b4f78;--text:#F8FAFC;--soft:#CBD5E1;--cyan:#22D3EE;--amber:#FBBF24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--text);font:1.0625rem/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--deep);padding:.6rem 1rem;z-index:2}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.brandbar{height:8px;background:linear-gradient(90deg,#40A5D3,#4DA994,#56AA4A)}
+header{background:var(--deep);padding:1.5rem 0 2.25rem}
+.brand{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-bottom:2rem}
+.logo{border:1px solid #fff;border-radius:10px;padding:.35rem .8rem;font-weight:300;font-size:1.15rem}
+.brand span:last-child{color:var(--soft)}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:0 0 .6rem;text-wrap:balance}
+header p{margin:0;max-width:60ch;color:var(--soft);font-size:1.15rem}
+.tools{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
+.search{flex:1 1 280px;max-width:520px}
+label{display:block;font-weight:600;margin-bottom:.35rem}
+input{width:100%;padding:.8rem 1rem;font:inherit;color:var(--text);background:var(--navy);border:2px solid var(--line);border-radius:10px}
+input::placeholder{color:var(--soft);opacity:1}
+.full{align-self:flex-end;padding:.8rem 1.1rem;border:2px solid var(--amber);border-radius:10px;color:var(--amber);font-weight:600;text-decoration:none}
+[hidden]{display:none!important}
+main{padding:2.25rem 0 3rem}
+h2{font-size:1.6rem;margin:0 0 1rem}
+section+section{margin-top:2.75rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:1.4rem;color:inherit;text-decoration:none}
+a.card{transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card h3{margin:.15rem 0 .5rem;font-size:1.4rem;line-height:1.25}
+.card p{margin:0 0 1rem;color:var(--soft)}
+.level{color:var(--accent);font-weight:600}
+.go{margin-top:auto;font-weight:700;color:var(--accent)}
+div.card{border-style:dashed;border-top-style:solid}
+div.card .go{color:var(--soft)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1.5rem;padding:.95rem .5rem;text-decoration:none;font-weight:600}
+.list a:hover{background:var(--card)}
+.list span{color:var(--soft);font-weight:400}
+footer{background:var(--deep);color:var(--soft);padding:1.5rem 0}
+footer p{margin:0}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
 
-<a href="cybersecurity_network_threats_topic_dojo.html">Open Topic Dojo</a>
+.back{display:inline-block;margin-top:1.25rem;font-weight:600}
+.units{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+section.unit{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.4rem}
+.unit h2{font-size:1.3rem;margin:0 0 .35rem}
+.desc{margin:0 0 .9rem;color:var(--soft)}
+.soon{margin:0;color:var(--amber);font-weight:600}
+.unit .list a:hover{background:var(--navy)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to units</a>
+<div class="brandbar"></div>
+<header><div class="wrap">
+  <div class="brand"><span class="logo">cadbury sixth form college</span><span>Young People's Academy, Digital department</span></div>
+  <h1>T Level Digital Year 1</h1>
+  <p>Level 3, core component. Pick a content area to start revising.</p>
+  <a class="back" href="/">&larr; All courses</a>
+</div></header>
+<main id="main" class="wrap"><div class="units">
+<!-- To add an activity: put it in its own folder as index.html, then replace the
+     "coming soon" line in that unit with:
+     <ul class="list"><li><a href="unit-folder/activity-folder/">Activity name</a></li></ul> -->
+<section class="unit" id="area1-problem-solving"><h2>1 Problem solving</h2><p class="desc">Computational thinking, algorithmic design and strategies.</p><p class="soon">Activities coming soon</p></section>
+<section class="unit" id="area2-programming"><h2>2 Introduction to programming</h2><p class="desc">Data types, structures, operators, validation, algorithms and testing.</p><p class="soon">Activities coming soon</p></section>
+<section class="unit" id="area3-emerging-issues"><h2>3 Emerging issues</h2><p class="desc">The impact of digital technologies, and emerging technologies.</p><p class="soon">Activities coming soon</p></section>
+<section class="unit" id="area4-legislation"><h2>4 Legislation and regulatory requirements</h2><p class="desc">Legislation and guidelines.</p><ul class="list"><li><a href="/understanding%20DPA.html">Understanding the Data Protection Act 2018</a></li></ul></section>
+<section class="unit" id="area5-business-context"><h2>5 Business context</h2><p class="desc">Business environment, digital value, risk and change management.</p><p class="soon">Activities coming soon</p></section>
+<section class="unit" id="area6-data"><h2>6 Data</h2><p class="desc">Data types, formats, models, visualisation and analysis tools.</p><ul class="list"><li><a href="/DataClass.html">Data Types Explorer</a></li></ul></section>
+<section class="unit" id="area7-digital-environments"><h2>7 Digital environments</h2><p class="desc">Hardware, software, networks, virtual and cloud environments.</p><p class="soon">Activities coming soon</p></section>
+<section class="unit" id="area8-security"><h2>8 Security</h2><p class="desc">Risks, threats, vulnerabilities and how to reduce them.</p><ul class="list"><li><a href="cybersecurity_network_threats_topic_dojo.html">Cybersecurity and Network Threats Dojo</a></li></ul></section>
+<section class="unit" id="employer-set-project"><h2>Employer Set Project</h2><p class="desc">Planning, fixing defects, designing, developing and evaluating.</p><p class="soon">Activities coming soon</p></section>
+</div></main>
+<footer><div class="wrap"><p>Cadbury Sixth Form College, part of The Sandwell Colleges. No student data is collected on this page.</p></div></footer>
+</body>
+</html>
